@@ -88,32 +88,33 @@
     .brand { color: var(--heading); font-weight: 750; font-size: 1.13rem; }
     nav { display: flex; flex-wrap: wrap; gap: .35rem 1.15rem; }
     nav a { display: inline-block; padding-block: .2rem; }
+    .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
     .theme-switch {
-      gap: .2rem;
-      flex-wrap: wrap;
+      gap: .125rem;
       background: var(--switch);
       border: 1px solid var(--border);
-      border-radius: .75rem;
-      padding: .2rem;
+      border-radius: .5rem;
+      padding: .125rem;
     }
     .theme-switch:not([hidden]) { display: inline-flex; }
     .theme-switch button {
+      display: grid;
+      place-items: center;
+      inline-size: 2rem;
+      block-size: 2rem;
+      padding: 0;
       background: transparent;
       border: 1px solid transparent;
-      border-radius: .5rem;
+      border-radius: .35rem;
       color: var(--muted);
       cursor: pointer;
-      font: inherit;
-      font-size: .83rem;
-      line-height: 1.25;
-      min-height: 2.5rem;
-      padding: .35rem .65rem;
     }
+    .theme-switch svg { inline-size: 1rem; block-size: 1rem; }
     .theme-switch button:hover { color: var(--heading); }
     .theme-switch button[aria-pressed="true"] {
       color: var(--heading);
       background: var(--selected);
-      border-color: var(--accent);
+      border-color: var(--border);
     }
     main { padding-block: 2.25rem 3.5rem; }
     h1, .translated-title { color: var(--heading); font-size: clamp(2rem, 6vw, 3.15rem); line-height: 1.12; margin: 0 0 .45rem; }
@@ -129,13 +130,24 @@
   <header class="top">
     <div class="wrap">
       <span class="brand">GameOut</span>
-      <nav aria-label="Languages">
-        <a href="#en" lang="en" hreflang="en">English</a>
-        <a href="#ru" lang="ru" hreflang="ru">Русский</a>
-      </nav>
-      <div class="theme-switch" role="group" aria-label="Color theme / Цветовая тема" hidden>
-        <button type="button" data-theme-option="dark" aria-pressed="true"><span lang="en">Dark</span> / <span lang="ru">Тёмная</span></button>
-        <button type="button" data-theme-option="light" aria-pressed="false"><span lang="en">Light</span> / <span lang="ru">Светлая</span></button>
+      <div class="header-controls">
+        <div class="theme-switch" role="group" aria-label="Color theme / Цветовая тема" hidden>
+          <button type="button" data-theme-option="dark" aria-pressed="true" aria-label="Dark theme / Тёмная тема" title="Dark / Тёмная">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"></path>
+            </svg>
+          </button>
+          <button type="button" data-theme-option="light" aria-pressed="false" aria-label="Light theme / Светлая тема" title="Light / Светлая">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"></path>
+            </svg>
+          </button>
+        </div>
+        <nav aria-label="Languages">
+          <a href="#en" lang="en" hreflang="en">English</a>
+          <a href="#ru" lang="ru" hreflang="ru">Русский</a>
+        </nav>
       </div>
     </div>
   </header>
@@ -145,7 +157,6 @@
       <h1 id="en">Privacy Policy</h1>
       <p class="date">Updated <time datetime="2026-12-06">6 December 2026</time></p>
       <p>This policy applies to Android games that GameOut publishes on Google Play and that link to this page. The data and services used depend on the game version, your region, and your privacy settings.</p>
-      <p class="contact"><strong>Privacy contact</strong><br>GameOut · <a href="mailto:recursgame@gmail.com">recursgame@gmail.com</a></p>
 
       <section>
         <h2>In-game advertising</h2>
@@ -157,7 +168,7 @@
       <section>
         <h2>Game analytics</h2>
         <p>In versions with Google Analytics for Firebase collection enabled, Google processes app-instance and device identifiers, including the Android advertising ID where available and allowed, device and app details, approximate location, and usage events. Examples include opening the game, session duration, completing a race, and opening the pause menu. GameOut uses the reports to understand how games are played and improve them. <a href="https://support.google.com/firebase/answer/6318039?hl=en">Firebase Analytics data collection</a> · <a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a></p>
-        <p>Some earlier versions of the game with package name <code>com.gameout.teslasimulator.electriccar</code> use GameAnalytics. That service processes session and gameplay events, device and app information, and identifiers. It can derive approximate location from the IP address. GameOut uses it to measure gameplay and improve the game. <a href="https://www.gameanalytics.com/trust/privacy-notice">GameAnalytics Privacy Notice</a></p>
+        <p>Some earlier game versions use GameAnalytics. That service processes session and gameplay events, device and app information, and identifiers. It can derive approximate location from the IP address. GameOut uses it to measure gameplay and improve its games. <a href="https://www.gameanalytics.com/trust/privacy-notice">GameAnalytics Privacy Notice</a></p>
       </section>
 
       <section>
@@ -175,13 +186,13 @@
         <h2>This website</h2>
         <p>This policy is hosted on GitHub Pages. GitHub logs visitors’ IP addresses for security. Your theme preference is stored in this browser. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a></p>
       </section>
+      <p class="contact"><strong>Privacy contact</strong><br>GameOut · <a href="mailto:recursgame@gmail.com">recursgame@gmail.com</a></p>
     </article>
 
     <article class="translation" lang="ru" aria-labelledby="ru">
       <h2 class="translated-title" id="ru">Политика конфиденциальности</h2>
       <p class="date">Обновлено <time datetime="2026-12-06">6 декабря 2026 года</time></p>
       <p>Эта политика применяется к играм, которые GameOut публикует в Google Play для Android и в которых размещена ссылка на эту страницу. Обрабатываемые данные и подключённые сервисы зависят от версии игры, региона и настроек конфиденциальности.</p>
-      <p class="contact"><strong>Контакт по вопросам конфиденциальности</strong><br>GameOut · <a href="mailto:recursgame@gmail.com">recursgame@gmail.com</a></p>
 
       <section>
         <h3>Реклама в играх</h3>
@@ -193,7 +204,7 @@
       <section>
         <h3>Игровая аналитика</h3>
         <p>В версиях с включённым сбором Google Analytics for Firebase компания Google обрабатывает идентификатор экземпляра приложения и идентификаторы устройства, в том числе рекламный идентификатор Android, когда он доступен и его использование разрешено, данные об устройстве и приложении, примерное местоположение и события использования. Например, это запуск игры, длительность сессии, завершение заезда и открытие меню паузы. GameOut использует отчёты, чтобы понять, как игроки пользуются играми, и улучшать их. <a href="https://support.google.com/firebase/answer/6318039?hl=ru">Сбор данных в Firebase Analytics</a> · <a href="https://firebase.google.com/support/privacy?hl=ru">Конфиденциальность и безопасность Firebase</a></p>
-        <p>В некоторых ранних версиях игры с идентификатором <code>com.gameout.teslasimulator.electriccar</code> используется GameAnalytics. Сервис обрабатывает игровые события и сессии, сведения об устройстве и приложении и идентификаторы. Он может определять примерное местоположение по IP-адресу. GameOut использует эту аналитику, чтобы оценивать игровой процесс и улучшать игру. <a href="https://www.gameanalytics.com/trust/privacy-notice">Политика GameAnalytics</a></p>
+        <p>В некоторых ранних версиях игр используется GameAnalytics. Сервис обрабатывает игровые события и сессии, сведения об устройстве и приложении и идентификаторы. Он может определять примерное местоположение по IP-адресу. GameOut использует эту аналитику, чтобы оценивать игровой процесс и улучшать игры. <a href="https://www.gameanalytics.com/trust/privacy-notice">Политика GameAnalytics</a></p>
       </section>
 
       <section>
@@ -211,6 +222,7 @@
         <h3>Эта страница</h3>
         <p>Политика размещена на GitHub Pages. GitHub регистрирует IP-адреса посетителей в целях безопасности. Выбранная тема сохраняется в вашем браузере. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Политика конфиденциальности GitHub</a></p>
       </section>
+      <p class="contact"><strong>Контакт по вопросам конфиденциальности</strong><br>GameOut · <a href="mailto:recursgame@gmail.com">recursgame@gmail.com</a></p>
     </article>
   </main>
 </body>
