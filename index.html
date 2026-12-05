@@ -5,30 +5,123 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Privacy policy for GameOut Android games on Google Play.">
   <title>Privacy Policy / Политика конфиденциальности | GameOut</title>
+  <meta name="color-scheme" content="dark light">
+  <script>
+    (() => {
+      const storageKey = "gameout-privacy-theme";
+      const page = document.documentElement;
+
+      try {
+        if (localStorage.getItem(storageKey) === "light") {
+          page.dataset.theme = "light";
+        }
+      } catch {
+        // The default theme works when browser storage is blocked.
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const switcher = document.querySelector(".theme-switch");
+        const buttons = switcher.querySelectorAll("button[data-theme-option]");
+
+        function activateTheme(theme) {
+          page.dataset.theme = theme;
+          for (const button of buttons) {
+            button.setAttribute("aria-pressed", String(button.dataset.themeOption === theme));
+          }
+        }
+
+        activateTheme(page.dataset.theme || "dark");
+        for (const button of buttons) {
+          button.addEventListener("click", () => {
+            const theme = button.dataset.themeOption;
+            activateTheme(theme);
+            try {
+              localStorage.setItem(storageKey, theme);
+            } catch {
+              // The theme can still change in the current tab.
+            }
+          });
+        }
+        switcher.hidden = false;
+      });
+    })();
+  </script>
   <style>
     :root {
-      color-scheme: light;
+      color-scheme: dark;
+      --background: #111817;
+      --text: #e4ede8;
+      --heading: #eaf5ee;
+      --link: #9cddc6;
+      --muted: #afc0bb;
+      --border: #354842;
+      --header: #151f1c;
+      --contact: #1b2b26;
+      --accent: #73b9a2;
+      --switch: #192622;
+      --selected: #2b4138;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      color: #202a32;
-      background: #f9faf8;
+      color: var(--text);
+      background: var(--background);
       line-height: 1.65;
     }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --background: #f9faf8;
+      --text: #202a32;
+      --heading: #163a39;
+      --link: #145858;
+      --muted: #515f60;
+      --border: #d5dfd9;
+      --header: #f5f8f4;
+      --contact: #edf4ef;
+      --accent: #397772;
+      --switch: #edf2ee;
+      --selected: #d8e8e0;
+    }
     body { margin: 0; }
-    a { color: #145858; text-underline-offset: .17em; }
-    a:focus-visible { outline: 2px solid #145858; outline-offset: 4px; }
+    a { color: var(--link); text-underline-offset: .17em; }
+    a:focus-visible, .theme-switch button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
     .wrap { box-sizing: border-box; max-width: 52rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 2.5rem); }
-    .top { border-bottom: 1px solid #d5dfd9; }
+    .top { background: var(--header); border-bottom: 1px solid var(--border); }
     .top .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1.5rem; padding-block: 1rem; }
-    .brand { color: #173a39; font-weight: 750; font-size: 1.13rem; }
+    .brand { color: var(--heading); font-weight: 750; font-size: 1.13rem; }
     nav { display: flex; flex-wrap: wrap; gap: .35rem 1.15rem; }
     nav a { display: inline-block; padding-block: .2rem; }
+    .theme-switch {
+      gap: .2rem;
+      flex-wrap: wrap;
+      background: var(--switch);
+      border: 1px solid var(--border);
+      border-radius: .75rem;
+      padding: .2rem;
+    }
+    .theme-switch:not([hidden]) { display: inline-flex; }
+    .theme-switch button {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: .5rem;
+      color: var(--muted);
+      cursor: pointer;
+      font: inherit;
+      font-size: .83rem;
+      line-height: 1.25;
+      min-height: 2.5rem;
+      padding: .35rem .65rem;
+    }
+    .theme-switch button:hover { color: var(--heading); }
+    .theme-switch button[aria-pressed="true"] {
+      color: var(--heading);
+      background: var(--selected);
+      border-color: var(--accent);
+    }
     main { padding-block: 2.25rem 3.5rem; }
-    h1, .translated-title { color: #163a39; font-size: clamp(2rem, 6vw, 3.15rem); line-height: 1.12; margin: 0 0 .45rem; }
+    h1, .translated-title { color: var(--heading); font-size: clamp(2rem, 6vw, 3.15rem); line-height: 1.12; margin: 0 0 .45rem; }
     h2, h3 { font-size: 1.28rem; line-height: 1.35; margin: 1.7rem 0 .45rem; }
     p { margin: .55rem 0 .85rem; }
-    .date { color: #515f60; font-size: .94rem; margin-bottom: 1.35rem; }
-    .contact { border-inline-start: .2rem solid #397772; background: #edf4ef; margin-block: 1.25rem; padding: .8rem 1rem; }
-    .translation { border-top: 1px solid #d5dfd9; margin-top: 2.75rem; padding-top: 2.75rem; }
+    .date { color: var(--muted); font-size: .94rem; margin-bottom: 1.35rem; }
+    .contact { border-inline-start: .2rem solid var(--accent); background: var(--contact); margin-block: 1.25rem; padding: .8rem 1rem; }
+    .translation { border-top: 1px solid var(--border); margin-top: 2.75rem; padding-top: 2.75rem; }
     code { overflow-wrap: anywhere; font-size: .9em; }
   </style>
 </head>
@@ -40,6 +133,10 @@
         <a href="#en" lang="en" hreflang="en">English</a>
         <a href="#ru" lang="ru" hreflang="ru">Русский</a>
       </nav>
+      <div class="theme-switch" role="group" aria-label="Color theme / Цветовая тема" hidden>
+        <button type="button" data-theme-option="dark" aria-pressed="true"><span lang="en">Dark</span> / <span lang="ru">Тёмная</span></button>
+        <button type="button" data-theme-option="light" aria-pressed="false"><span lang="en">Light</span> / <span lang="ru">Светлая</span></button>
+      </div>
     </div>
   </header>
 
@@ -70,14 +167,13 @@
       </section>
 
       <section>
-        <h2>Your choices and privacy requests</h2>
+        <h2>Privacy settings</h2>
         <p>You can reset or delete your advertising ID in your Android settings. Resetting replaces the identifier. Deleting it makes it unavailable to apps through Android. Data already collected is handled under the retention and deletion practices described above. If the game shows a privacy options menu, you can review or change your choices there. <a href="https://support.google.com/googleplay/android-developer/answer/6048248?hl=en">Android advertising ID</a></p>
-        <p>For questions about accessing, correcting or deleting your data, or about withdrawing consent where applicable, email <a href="mailto:recursgame@gmail.com">recursgame@gmail.com</a>. Include the name of the game and describe your request. We will check which records GameOut can identify and what action is available to us. We may ask for details needed to locate the records and verify the request. If another provider controls the data in question, we can explain how to contact that provider. Parents or guardians can use the same contact if they believe a child’s data was collected inappropriately.</p>
       </section>
 
       <section>
         <h2>This website</h2>
-        <p>This policy is hosted on GitHub Pages. GitHub logs visitors’ IP addresses for security. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a></p>
+        <p>This policy is hosted on GitHub Pages. GitHub logs visitors’ IP addresses for security. Your theme preference is stored in this browser. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a></p>
       </section>
     </article>
 
@@ -107,14 +203,13 @@
       </section>
 
       <section>
-        <h3>Ваши настройки и запросы</h3>
+        <h3>Настройки конфиденциальности</h3>
         <p>В настройках Android вы можете сбросить или удалить рекламный идентификатор. При сбросе идентификатор меняется, при удалении Android прекращает предоставлять его приложениям. К уже собранным сведениям применяются указанные выше правила хранения и удаления. Если в игре доступно меню конфиденциальности, в нём можно посмотреть или изменить свой выбор. <a href="https://support.google.com/googleplay/android-developer/answer/6048248?hl=ru">Рекламный идентификатор Android</a></p>
-        <p>По вопросам доступа к данным, их исправления или удаления, а также отзыва согласия в применимых случаях напишите на <a href="mailto:recursgame@gmail.com">recursgame@gmail.com</a>. Укажите название игры и суть обращения. Мы проверим, какие сведения GameOut может найти и какие действия с ними доступны. Для поиска записей и проверки запроса мы можем попросить дополнительные сведения. Если данные находятся под контролем другого сервиса, мы подскажем, как с ним связаться. Родитель или опекун может обратиться по тому же адресу, если считает, что сведения о ребёнке были собраны неправомерно.</p>
       </section>
 
       <section>
         <h3>Эта страница</h3>
-        <p>Политика размещена на GitHub Pages. GitHub регистрирует IP-адреса посетителей в целях безопасности. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Политика конфиденциальности GitHub</a></p>
+        <p>Политика размещена на GitHub Pages. GitHub регистрирует IP-адреса посетителей в целях безопасности. Выбранная тема сохраняется в вашем браузере. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Политика конфиденциальности GitHub</a></p>
       </section>
     </article>
   </main>
